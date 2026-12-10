@@ -4,9 +4,13 @@ Web上の書籍おすすめ記事を分析し、言及頻度に基づくラン�
 
 ## 公開URL
 
-- **本番サイト:** [https://first-books.tadeku.net](https://first-books.tadeku.net)  
-  （`src/lib/constants.ts` の `SITE_URL` および `public/CNAME` と一致）
-- **デプロイ:** `main` ブランチへの push 時に GitHub Actions でビルドし、GitHub Pages へ公開（[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)）
+- **本番サイト（カスタムドメイン）:** [https://first-books.tadeku.net](https://first-books.tadeku.net)  
+  - 2026-12-10 時点: トップページ・RSS とも **HTTP 200**（`server: GitHub.com`、HTML / XML を確認）
+  - `src/lib/constants.ts` の `SITE_URL` および `public/CNAME`（`first-books.tadeku.net`）と一致
+  - GitHub Pages API: カスタムドメイン `first-books.tadeku.net`、`build_type: workflow`、公開（`public: true`）
+- **GitHub Pages のデフォルト URL:** [https://atohsaaa.github.io/osusume/](https://atohsaaa.github.io/osusume/) → カスタムドメインへ **301 リダイレクト**（到達確認済み）
+- **デプロイ:** `main` への push 時に GitHub Actions が `npm run build` し、GitHub Pages へ公開（[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)）
+- **GitHub リポジトリ:** [https://github.com/ATOHSaaa/osusume](https://github.com/ATOHSaaa/osusume)（説明文・homepage・topics は未設定）
 
 ## 主な機能
 
@@ -77,10 +81,16 @@ npm test
 
 ### 記事・賞データの更新（運用者向け）
 
-`package.json` の `scripts` に、記事生成（`generate:*`）、文学賞データ取得（`fetch:*`）、Amazon 情報の付与（`enrich:*`）などのコマンドが定義されています。例:
+`package.json` の `scripts` に、記事生成（`generate` / `generate:*`）、文学賞データ取得（`fetch:*`）、Amazon 情報の付与（`enrich:*`）などのコマンドが定義されています。手順の詳細は [`docs/ARTICLE_GENERATION_CHECKLIST.md`](docs/ARTICLE_GENERATION_CHECKLIST.md) を参照。
 
 ```bash
-npm run generate:genre -- --help   # 実際の引数は scripts/generate-article.ts を参照
+# 作家別（slug は英数字ベース、省略時は自動生成）
+npm run generate -- "伊坂幸太郎" isaka-kotaro
+
+# ジャンル別（--genre は generate:genre に組み込み済み）
+npm run generate -- --genre "百合" yuri
+npm run generate:genre -- "百合 小説 おすすめ" yuri
+
 npm run fetch:akutagawa-prize
 ```
 

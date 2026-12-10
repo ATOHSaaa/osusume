@@ -15,7 +15,7 @@ Search Console API は **OAuth 2.0（Googleアカウントログイン）** が�
 5. `.env` の `GSC_PROPERTY_URL` を Search Console のプロパティURLと完全一致させる
 
 ```bash
-cd /Users/atohs/osusume
+# リポジトリのルートで実行
 python3 -m venv .venv-gsc
 source .venv-gsc/bin/activate
 pip install -r requirements-gsc.txt
