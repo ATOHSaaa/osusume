@@ -22,6 +22,7 @@
     "enrich:akutagawa-nominee-amazon": "tsx scripts/enrich-prize-amazon.ts --akutagawa-nominee --upgrade-asin",
     "seed:akutagawa-nominee-affiliate": "tsx scripts/seed-nominee-search-affiliate.ts --akutagawa-nominee",
     "enrich:prize-amazon": "tsx scripts/enrich-prize-amazon.ts",
+    "generate": "tsx scripts/generate-article.ts",
     "generate:genre": "tsx scripts/generate-article.ts --genre",
     "generate:naoki-winners": "tsx scripts/generate-naoki-winner-articles.ts",
     "generate:akutagawa-winners": "tsx scripts/generate-akutagawa-winner-articles.ts",
